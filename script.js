@@ -1,150 +1,98 @@
 
-/* =================================
-   ELAMATHI PORTFOLIO JAVASCRIPT
-================================= */
-
-
-/* 1. TYPING ANIMATION */
-
+// Typing animation
 const typingElement = document.getElementById("typing");
 
-const words = [
+const roles = [
     "Computer Engineering Student",
     "Web Developer",
     "AI Enthusiast",
     "Machine Learning Learner"
 ];
 
-let wordIndex = 0;
+let roleIndex = 0;
 let charIndex = 0;
 let deleting = false;
 
-function typeEffect() {
+function typeAnimation() {
+    const currentRole = roles[roleIndex];
 
-    if (!typingElement) return;
+    if (typingElement) {
+        typingElement.textContent = currentRole.substring(0, charIndex);
+    }
 
-    const currentWord = words[wordIndex];
-
-    if (deleting) {
-        charIndex--;
-    } else {
+    if (!deleting) {
         charIndex++;
+
+        if (charIndex > currentRole.length) {
+            deleting = true;
+            setTimeout(typeAnimation, 1200);
+            return;
+        }
+    } else {
+        charIndex--;
+
+        if (charIndex < 0) {
+            deleting = false;
+            charIndex = 0;
+            roleIndex = (roleIndex + 1) % roles.length;
+        }
     }
 
-    typingElement.textContent =
-        currentWord.substring(0, charIndex);
-
-    let speed = deleting ? 50 : 100;
-
-    if (!deleting && charIndex === currentWord.length) {
-        speed = 1500;
-        deleting = true;
-    } else if (deleting && charIndex === 0) {
-        deleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        speed = 500;
-    }
-
-    setTimeout(typeEffect, speed);
+    setTimeout(typeAnimation, deleting ? 45 : 85);
 }
 
-typeEffect();
+typeAnimation();
 
-
-/* 2. SCROLL REVEAL */
-
+// Scroll reveal
 const revealElements = document.querySelectorAll(".reveal");
 
-const observer = new IntersectionObserver(
-    function(entries) {
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
 
-        entries.forEach(function(entry) {
+revealElements.forEach(element => observer.observe(element));
 
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show");
-            }
+// Theme toggle
+const themeButton = document.getElementById("theme-toggle");
 
-        });
+if (localStorage.getItem("portfolio-theme") === "light") {
+    document.body.classList.add("light-theme");
+    themeButton.textContent = "☾";
+}
 
-    },
-    {
-        threshold: 0.1
-    }
-);
+themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
 
-revealElements.forEach(function(element) {
-    observer.observe(element);
+    const isLight = document.body.classList.contains("light-theme");
+
+    themeButton.textContent = isLight ? "☾" : "☀";
+
+    localStorage.setItem(
+        "portfolio-theme",
+        isLight ? "light" : "dark"
+    );
 });
 
+// Mobile navigation
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
 
-/* 3. DARK AND LIGHT MODE */
+menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+});
 
-const themeToggle = document.getElementById("themeToggle");
-
-if (themeToggle) {
-
-    themeToggle.addEventListener("click", function() {
-
-        document.body.classList.toggle("light-mode");
-
-        if (document.body.classList.contains("light-mode")) {
-            themeToggle.textContent = "🌙";
-            localStorage.setItem("portfolioTheme", "light");
-        } else {
-            themeToggle.textContent = "☀";
-            localStorage.setItem("portfolioTheme", "dark");
-        }
-
+document.querySelectorAll("#nav-menu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
     });
+});
 
-}
-
-
-/* LOAD SAVED THEME */
-
-const savedTheme = localStorage.getItem("portfolioTheme");
-
-if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
-    if (themeToggle) {
-        themeToggle.textContent = "🌙";
-    }
-}
-
-
-/* 4. MOBILE NAVIGATION */
-
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
-
-if (menuToggle && navMenu) {
-
-    menuToggle.addEventListener("click", function() {
-
-        navMenu.classList.toggle("active");
-
-        menuToggle.textContent =
-            navMenu.classList.contains("active") ? "✕" : "☰";
-
-    });
-
-    const navLinks = navMenu.querySelectorAll("a");
-
-    navLinks.forEach(function(link) {
-
-        link.addEventListener("click", function() {
-
-            navMenu.classList.remove("active");
-            menuToggle.textContent = "☰";
-
-        });
-
-    });
-
-}
-
-
-/* 5. WELCOME MESSAGE */
+// Current year
+document.getElementById("year").textContent = new Date().getFullYear();
 
 console.log("Welcome to Elamathi's Portfolio!");
-console.log("Portfolio website loaded successfully!");

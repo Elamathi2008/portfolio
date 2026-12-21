@@ -1,8 +1,7 @@
 
-/* ==================================
-   ELAMATHI PORTFOLIO
-   JAVASCRIPT
-================================== */
+/* =================================
+   ELAMATHI PORTFOLIO JAVASCRIPT
+================================= */
 
 
 /* 1. TYPING ANIMATION */
@@ -52,7 +51,7 @@ function typeEffect() {
 typeEffect();
 
 
-/* 2. SCROLL REVEAL ANIMATION */
+/* 2. SCROLL REVEAL */
 
 const revealElements = document.querySelectorAll(".reveal");
 
@@ -69,7 +68,7 @@ const observer = new IntersectionObserver(
 
     },
     {
-        threshold: 0.15
+        threshold: 0.1
     }
 );
 
@@ -78,7 +77,7 @@ revealElements.forEach(function(element) {
 });
 
 
-/* 3. DARK AND LIGHT THEME */
+/* 3. DARK AND LIGHT MODE */
 
 const themeToggle = document.getElementById("themeToggle");
 
@@ -90,8 +89,10 @@ if (themeToggle) {
 
         if (document.body.classList.contains("light-mode")) {
             themeToggle.textContent = "🌙";
+            localStorage.setItem("portfolioTheme", "light");
         } else {
             themeToggle.textContent = "☀";
+            localStorage.setItem("portfolioTheme", "dark");
         }
 
     });
@@ -99,7 +100,19 @@ if (themeToggle) {
 }
 
 
-/* 4. MOBILE NAVIGATION MENU */
+/* LOAD SAVED THEME */
+
+const savedTheme = localStorage.getItem("portfolioTheme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    if (themeToggle) {
+        themeToggle.textContent = "🌙";
+    }
+}
+
+
+/* 4. MOBILE NAVIGATION */
 
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
@@ -110,16 +123,10 @@ if (menuToggle && navMenu) {
 
         navMenu.classList.toggle("active");
 
-        if (navMenu.classList.contains("active")) {
-            menuToggle.textContent = "✕";
-        } else {
-            menuToggle.textContent = "☰";
-        }
+        menuToggle.textContent =
+            navMenu.classList.contains("active") ? "✕" : "☰";
 
     });
-
-
-    /* Close menu after selecting a link */
 
     const navLinks = navMenu.querySelectorAll("a");
 
@@ -137,7 +144,7 @@ if (menuToggle && navMenu) {
 }
 
 
-/* 5. CONSOLE MESSAGE */
+/* 5. WELCOME MESSAGE */
 
 console.log("Welcome to Elamathi's Portfolio!");
-console.log("Website loaded successfully!");
+console.log("Portfolio website loaded successfully!");

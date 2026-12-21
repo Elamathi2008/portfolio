@@ -4,21 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elamathi | Portfolio</title>
-
-    <!-- Connect CSS file -->
+    <title>Elamathi | Computer Engineering Student</title>
+    <meta name="description" content="Elamathi's personal portfolio showcasing web development, AI, machine learning and projects.">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- NAVIGATION BAR -->
-    <header>
+    <!-- NAVIGATION -->
+    <header class="header">
         <nav class="navbar">
             <a href="#home" class="logo">ELAMATHI<span>.</span></a>
 
-            <button class="menu-toggle" id="menuToggle"
-                aria-label="Open navigation menu">☰</button>
+            <button class="menu-toggle" id="menuToggle">☰</button>
 
             <div class="nav-menu" id="navMenu">
                 <a href="#home">Home</a>
@@ -28,56 +26,67 @@
                 <a href="#contact">Contact</a>
             </div>
 
-            <button class="theme-toggle" id="themeToggle"
-                aria-label="Change theme">☀</button>
+            <button class="theme-toggle" id="themeToggle">☀</button>
         </nav>
     </header>
 
 
-    <!-- HOME SECTION -->
+    <!-- HOME -->
     <section class="hero section reveal" id="home">
 
         <div class="hero-content">
-            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+            <span class="welcome">WELCOME TO MY DIGITAL WORLD</span>
 
             <h1>Hello, I'm <span>Elamathi</span></h1>
 
-            <h2>
-                I'm a <span id="typing"></span>
-            </h2>
+            <h2>I'm a <span id="typing"></span></h2>
 
-            <p class="hero-description">
-                I am a Computer Engineering student passionate about
+            <p>
+                A passionate Computer Engineering student exploring
                 technology, web development, artificial intelligence
-                and machine learning. I love learning new technologies
-                and building creative projects.
+                and machine learning. I love transforming creative
+                ideas into meaningful digital experiences.
             </p>
 
             <div class="hero-buttons">
                 <a href="#projects" class="btn primary-btn">
-                    View My Projects
+                    Explore My Work ↗
                 </a>
 
                 <a href="#contact" class="btn secondary-btn">
                     Contact Me
                 </a>
             </div>
+
+            <div class="social-text">
+                <span>LEARNING</span>
+                <span>•</span>
+                <span>BUILDING</span>
+                <span>•</span>
+                <span>INNOVATING</span>
+            </div>
         </div>
 
         <div class="hero-image">
-            <div class="avatar">
-                <span>E</span>
+            <div class="avatar-ring">
+                <div class="avatar">
+                    <span>E</span>
+                </div>
             </div>
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="floating-dot dot-one"></div>
+            <div class="floating-dot dot-two"></div>
         </div>
 
     </section>
 
 
-    <!-- ABOUT SECTION -->
-    <section class="about section reveal" id="about">
+    <!-- ABOUT -->
+    <section class="section reveal" id="about">
 
         <div class="section-heading">
-            <p>GET TO KNOW ME</p>
+            <span>DISCOVER MY STORY</span>
             <h2>About <span>Me</span></h2>
         </div>
 
@@ -88,9 +97,9 @@
 
                 <p>
                     Hello! I'm Elamathi, a Computer Engineering student
-                    interested in exploring the world of technology.
-                    I enjoy creating websites, learning programming
-                    languages and developing innovative solutions.
+                    passionate about exploring the world of technology.
+                    I enjoy developing websites, learning programming
+                    and creating innovative solutions.
                 </p>
 
                 <p>
@@ -101,42 +110,47 @@
 
                 <p>
                     My goal is to become a skilled technology
-                    professional and build useful applications
-                    that solve real-world problems.
+                    professional and build applications that
+                    solve real-world problems.
                 </p>
             </div>
 
             <div class="about-details">
+
                 <div class="detail-box">
+                    <span>🎓</span>
                     <h3>Education</h3>
                     <p>Diploma in Computer Engineering</p>
                 </div>
 
                 <div class="detail-box">
-                    <h3>Interest</h3>
+                    <span>💡</span>
+                    <h3>Interests</h3>
                     <p>AI, ML and Web Development</p>
                 </div>
 
                 <div class="detail-box">
-                    <h3>Current Level</h3>
+                    <span>🚀</span>
+                    <h3>Current Focus</h3>
                     <p>Learning and Building Projects</p>
                 </div>
 
                 <div class="detail-box">
+                    <span>🎯</span>
                     <h3>Career Goal</h3>
                     <p>Technology Professional</p>
                 </div>
-            </div>
 
+            </div>
         </div>
     </section>
 
 
-    <!-- SKILLS SECTION -->
-    <section class="skills section reveal" id="skills">
+    <!-- SKILLS -->
+    <section class="section reveal" id="skills">
 
         <div class="section-heading">
-            <p>WHAT I KNOW</p>
+            <span>MY TECHNICAL EXPERTISE</span>
             <h2>My <span>Skills</span></h2>
         </div>
 
@@ -145,66 +159,54 @@
             <div class="skill-card">
                 <div class="skill-icon">🌐</div>
                 <h3>HTML</h3>
-                <p>Building website structure</p>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 75%"></div>
-                </div>
+                <p>Website Structure</p>
+                <div class="skill-bar"><div style="width:75%"></div></div>
             </div>
 
             <div class="skill-card">
                 <div class="skill-icon">🎨</div>
                 <h3>CSS</h3>
-                <p>Designing beautiful websites</p>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 65%"></div>
-                </div>
+                <p>Creative Web Design</p>
+                <div class="skill-bar"><div style="width:65%"></div></div>
             </div>
 
             <div class="skill-card">
                 <div class="skill-icon">⚡</div>
                 <h3>JavaScript</h3>
-                <p>Making websites interactive</p>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 45%"></div>
-                </div>
+                <p>Interactive Websites</p>
+                <div class="skill-bar"><div style="width:45%"></div></div>
             </div>
 
             <div class="skill-card">
                 <div class="skill-icon">🤖</div>
                 <h3>Artificial Intelligence</h3>
-                <p>Exploring intelligent systems</p>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 40%"></div>
-                </div>
+                <p>Intelligent Systems</p>
+                <div class="skill-bar"><div style="width:40%"></div></div>
             </div>
 
             <div class="skill-card">
                 <div class="skill-icon">🧠</div>
                 <h3>Machine Learning</h3>
-                <p>Learning predictive models</p>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 35%"></div>
-                </div>
+                <p>Predictive Models</p>
+                <div class="skill-bar"><div style="width:35%"></div></div>
             </div>
 
             <div class="skill-card">
                 <div class="skill-icon">💻</div>
                 <h3>Programming</h3>
-                <p>Learning problem solving</p>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 50%"></div>
-                </div>
+                <p>Problem Solving</p>
+                <div class="skill-bar"><div style="width:50%"></div></div>
             </div>
 
         </div>
     </section>
 
 
-    <!-- PROJECTS SECTION -->
-    <section class="projects section reveal" id="projects">
+    <!-- PROJECTS -->
+    <section class="section reveal" id="projects">
 
         <div class="section-heading">
-            <p>MY WORK</p>
+            <span>WHAT I'VE BEEN BUILDING</span>
             <h2>My <span>Projects</span></h2>
         </div>
 
@@ -212,15 +214,13 @@
 
             <div class="project-card">
                 <div class="project-icon">🔐</div>
-
+                <span class="project-number">PROJECT 01</span>
                 <h3>Phishing Website Detection</h3>
-
                 <p>
-                    A machine learning project that identifies
+                    A machine learning framework that detects
                     potentially harmful websites by analysing
                     URL characteristics.
                 </p>
-
                 <div class="project-tags">
                     <span>Python</span>
                     <span>Machine Learning</span>
@@ -230,15 +230,13 @@
 
             <div class="project-card">
                 <div class="project-icon">🌐</div>
-
+                <span class="project-number">PROJECT 02</span>
                 <h3>Personal Portfolio</h3>
-
                 <p>
-                    A responsive personal portfolio website
-                    showcasing my education, technical skills,
-                    projects and contact information.
+                    A responsive portfolio website presenting
+                    my education, technical skills, projects
+                    and professional interests.
                 </p>
-
                 <div class="project-tags">
                     <span>HTML</span>
                     <span>CSS</span>
@@ -248,15 +246,13 @@
 
             <div class="project-card">
                 <div class="project-icon">💡</div>
-
-                <h3>Future Projects</h3>
-
+                <span class="project-number">PROJECT 03</span>
+                <h3>Future Innovations</h3>
                 <p>
-                    I am continuously learning and planning
-                    to develop innovative projects using
+                    Exploring new ideas and developing
+                    useful digital solutions using
                     modern technologies.
                 </p>
-
                 <div class="project-tags">
                     <span>Innovation</span>
                     <span>Technology</span>
@@ -267,44 +263,41 @@
     </section>
 
 
-    <!-- CONTACT SECTION -->
-    <section class="contact section reveal" id="contact">
+    <!-- CONTACT -->
+    <section class="section reveal" id="contact">
 
         <div class="section-heading">
-            <p>LET'S CONNECT</p>
+            <span>LET'S CONNECT</span>
             <h2>Contact <span>Me</span></h2>
         </div>
 
         <div class="contact-card">
+            <div class="contact-icon">✉</div>
 
-            <h3>Have a Project or Opportunity?</h3>
+            <h3>Let's Build Something Great!</h3>
 
             <p>
-                I would love to connect, learn and collaborate.
-                Feel free to contact me through email.
+                Have an interesting idea, project or opportunity?
+                I would love to connect and collaborate.
             </p>
 
-            <!-- Replace with your real email address -->
-            <a href="mailto:your-email@example.com"
-                class="btn primary-btn">
-                Send Me an Email
+            <a href="mailto:elamathix18@gmail.com"
+               class="btn primary-btn">
+                Send Me an Email ↗
             </a>
-
         </div>
+
     </section>
 
 
     <!-- FOOTER -->
     <footer>
-        <p>
-            © 2026 Elamathi. All Rights Reserved.
-        </p>
-
-        <p>Designed and Developed with ❤️</p>
+        <a href="#home" class="logo">ELAMATHI<span>.</span></a>
+        <p>Designed & Developed with ❤️ by Elamathi</p>
+        <p>© 2026 All Rights Reserved.</p>
     </footer>
 
 
-    <!-- Connect JavaScript file -->
     <script src="script.js"></script>
 
 </body>
